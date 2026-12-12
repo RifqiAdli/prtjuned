@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ar_Kenzie 3D Portfolio</title>
+<meta name="claude:search" content="Dark studio-style portfolio site for Ar_Kenzie, a 3D modeler and developer making game-ready models, characters and environments. Visitors rotate 3D models in the browser, browse selected works, and find contact links. Single long page with numbered sections and a lavender accent.">
+<meta name="description" content="Ar_Kenzie (Arjuna Kenzie Wistara), 3D modeler and developer. Game-ready models, characters, and environments. Open for commissions.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Ar_Kenzie, back to top">AR_<span>KENZIE</span></a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+  <nav class="nav__menu" id="nav-menu" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#works">Works</a>
+    <a href="#clients">Clients</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__stage" id="hero-stage">
+      <!-- Ganti data-src dan data-poster dengan model andalanmu (GLB + render WebP) -->
+      <model-viewer id="hero-model"
+        data-src="assets/models/island.glb"
+        poster="assets/models/island.svg"
+        alt="Featured 3D model by Ar_Kenzie, slowly rotating. Drag to rotate."
+        loading="eager"
+        auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+        camera-controls disable-zoom disable-pan
+        interaction-prompt="none"
+        touch-action="pan-y"
+        camera-orbit="35deg 68deg 125%"
+        environment-image="neutral" exposure="1.1" shadow-intensity="0"></model-viewer>
+      <div class="hero__shade" aria-hidden="true"></div>
+    </div>
+    <div class="wrap hero__content">
+      <p class="label label--accent">3D Modeler &amp; Developer · Open for commissions</p>
+      <h1>Bringing Your Ideas<br><span>to Life in 3D</span></h1>
+      <p class="hero__sub"><strong>Arjuna Kenzie Wistara</strong><br>Game-ready <strong>models</strong>, <strong>characters</strong>, and <strong>environments</strong> for Roblox developers, studios, and brands.</p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#works">View selected works</a>
+        <a class="btn" href="#contact">Start a commission</a>
+      </div>
+      <p class="hero__hint label" aria-hidden="true">Drag the model to rotate</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="At a glance">
+    <div class="wrap stats__grid">
+      <div class="stat"><div class="stat__num"><span data-count="6">6</span></div><div class="label">Clients &amp; partners</div></div>
+      <div class="stat"><div class="stat__num"><span data-count="24">24</span>h</div><div class="label">Response time</div></div>
+      <!-- Isi data-count dengan jumlah model yang sudah kamu kirim, lalu hapus tanda kurungnya -->
+      <div class="stat"><div class="stat__num">[00]+</div><div class="label">Models delivered</div></div>
+    </div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="section__head reveal"><span class="section__no">01 /</span><h2>About Me</h2></header>
+      <div class="about">
+        <div class="about__photo reveal"><span>Photo or 3D avatar</span></div>
+        <div class="about__body reveal">
+          <p class="about__lead">I'm <strong>Arjuna Kenzie Wistara</strong>, a 3D developer building <span>models and worlds</span> ready for your game.</p>
+          <p class="muted">I work with Roblox developers, game studios, brands, and creators on props, characters, and environments, from the first blockout to the final optimized file.</p>
+          <dl class="rows">
+            <div><dt>Alias</dt><dd>Ar_Kenzie</dd></div>
+            <div><dt>Specialty</dt><dd>Game-ready models, characters, environments</dd></div>
+            <div><dt>Based in</dt><dd>Indonesia</dd></div>
+            <div><dt>Workflow</dt><dd>Discord / Email</dd></div>
+            <div><dt>Core stack</dt><dd>[Blender, Roblox Studio, Substance Painter]</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WORKS -->
+  <section class="section" id="works">
+    <div class="wrap">
+      <header class="section__head reveal"><span class="section__no">02 /</span><h2>Selected Works</h2></header>
+      <div class="works__bar reveal">
+        <div class="filters" id="filters" role="group" aria-label="Filter works by category"></div>
+        <div class="works__meta">
+          <span class="label" id="works-count"></span>
+          <button class="arrow" type="button" id="works-prev" aria-label="Previous works">&larr;</button>
+          <button class="arrow" type="button" id="works-next" aria-label="Next works">&rarr;</button>
+        </div>
+      </div>
+    </div>
+    <div class="works__scroller reveal" id="works-scroller" tabindex="0" aria-label="Selected works, scroll sideways"></div>
+  </section>
+
+  <!-- 03 CLIENTS -->
+  <section class="section" id="clients">
+    <div class="wrap">
+      <header class="section__head reveal"><span class="section__no">03 /</span><h2>Trusted By</h2></header>
+      <ul class="clients reveal">
+        <li tabindex="0"><img src="assets/brands/byu.webp" alt="By.U" width="480" height="298" loading="lazy"></li>
+        <li tabindex="0"><img src="assets/brands/gopay.webp" alt="GoPay" width="480" height="108" loading="lazy"></li>
+        <li tabindex="0"><img src="assets/brands/extra-joss.webp" alt="Extra Joss" width="321" height="320" loading="lazy"></li>
+        <li tabindex="0"><img src="assets/brands/somethinc.webp" alt="Somethinc" width="480" height="84" loading="lazy"></li>
+        <li tabindex="0"><img src="assets/brands/pigeon-teens.webp" alt="Pigeon Teens" width="402" height="320" loading="lazy"></li>
+        <li tabindex="0"><img class="is-photo" src="assets/brands/nusantara-expedition.webp" alt="Nusantara Expedition Studio" width="320" height="320" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 BENEFITS -->
+  <section class="section" id="benefits">
+    <div class="wrap">
+      <header class="section__head reveal"><span class="section__no">04 /</span><h2>Client Benefits</h2></header>
+      <div class="cards">
+        <article class="card reveal"><span class="card__no">01</span><h3>Fast Turnaround</h3><p>A reply within 24 hours and a clear timeline before any work starts.</p></article>
+        <article class="card reveal"><span class="card__no">02</span><h3>Game-Ready Quality</h3><p>Clean topology, tidy UVs, and files tested in-engine before delivery.</p></article>
+        <article class="card reveal"><span class="card__no">03</span><h3>Clear Communication</h3><p>You talk directly to the modeler, with progress previews at every stage.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="section section--contact" id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <p class="label">05 / Contact</p>
+        <h2 class="contact__title">Start a <span>commission.</span></h2>
+        <p class="muted">Email me a short brief with your references and deadline. I reply within 24 hours with a quote.</p>
+      </div>
+      <!-- Ganti semua nilai dalam kurung siku dengan kontak aslimu -->
+      <dl class="rows rows--lg reveal">
+        <div><dt>Email</dt><dd><a href="mailto:your@email.com">[your@email.com]</a></dd></div>
+        <div><dt>Discord</dt><dd><button class="copy" type="button" id="discord" data-copy="[username]" aria-live="polite" title="Click to copy">[username]</button></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="label">&copy; 2026 Arjuna Kenzie Wistara</span>
+    <span class="label">All rights reserved</span>
+  </div>
+</footer>
+
+<!-- WORK DETAIL -->
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <button class="modal__close" type="button" id="modal-close" aria-label="Close">&times;</button>
+  <div class="modal__view">
+    <model-viewer id="modal-model"
+      camera-controls touch-action="pan-y"
+      auto-rotate auto-rotate-delay="3000"
+      ar ar-modes="webxr scene-viewer quick-look"
+      environment-image="neutral" exposure="1.1" shadow-intensity="0.6"
+      interaction-prompt="none">
+      <button slot="ar-button" class="btn btn--solid modal__ar" type="button">View in your room</button>
+    </model-viewer>
+    <div class="gallery" id="gallery" hidden>
+      <div class="gallery__stage">
+        <img id="gallery-img" alt="">
+        <button class="arrow gallery__prev" type="button" id="gallery-prev" aria-label="Previous render">&larr;</button>
+        <button class="arrow gallery__next" type="button" id="gallery-next" aria-label="Next render">&rarr;</button>
+      </div>
+      <div class="gallery__thumbs" id="gallery-thumbs"></div>
+    </div>
+    <div class="modes" role="group" aria-label="Display mode">
+      <button type="button" data-mode="textured" aria-pressed="true">Textured</button>
+      <button type="button" data-mode="wire" aria-pressed="false">Wireframe</button>
+      <button type="button" data-mode="clay" aria-pressed="false">Clay</button>
+    </div>
+    <p class="modal__hint label" id="modal-hint"></p>
+  </div>
+  <div class="modal__info">
+    <p class="label label--accent" id="modal-cat"></p>
+    <h3 id="modal-title"></h3>
+    <p class="muted" id="modal-client"></p>
+    <p class="muted" id="modal-desc"></p>
+    <dl class="rows" id="modal-specs">
+      <div><dt>Poly count</dt><dd id="modal-poly"></dd></div>
+      <div><dt>Format</dt><dd id="modal-format"></dd></div>
+      <div><dt>Software</dt><dd id="modal-software"></dd></div>
+    </dl>
+    <a class="btn btn--solid" href="#contact" id="modal-cta">Start a commission</a>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
